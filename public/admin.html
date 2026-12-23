@@ -1397,7 +1397,7 @@ tr.tt-row-free td {
   position: fixed;
   inset: 0;
   background: var(--modal-backdrop-bg);
-  z-index: 30;
+  z-index: 1100;
   display: none;
   align-items: center;
   justify-content: center;
@@ -3548,6 +3548,9 @@ function showWorkspace(user){
   fetchSystemKeys();
   fetchWorkspace(false);
   fetchDbMode();
+  window._odInitialFetched = false;
+  window._odFetching = false;
+  fetchODData(true);
   render();
 }
 
@@ -3556,6 +3559,8 @@ function showLogin(){
   authToken = null;
   realSuperuserToken = '';
   activeTestMode = 'superuser';
+  window._odInitialFetched = false;
+  window._odFetching = false;
   try{
     localStorage.removeItem('vision_auth_token');
     localStorage.removeItem('vision_current_user');
@@ -4961,8 +4966,9 @@ function setODSubTab(tab) {
 function odPage() {
   const role = (currentUser?.role || '').toLowerCase();
 
-  if (pendingODList.length === 0 && odHistoryList.length === 0 && disputesList.length === 0) {
-    fetchODData().then(render);
+  if (authToken && !window._odInitialFetched && !window._odFetching && pendingODList.length === 0 && odHistoryList.length === 0 && disputesList.length === 0) {
+    window._odFetching = true;
+    fetchODData().finally(() => { window._odFetching = false; window._odInitialFetched = true; }).then(() => { if (currentPage === 'od') render(); });
   }
 
   let subContent = '';

@@ -21,6 +21,7 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
 
 [Quickstart](#-quickstart--clone-run-host) &nbsp;&bull;&nbsp;
 [Features](#-everything-your-campus-needs) &nbsp;&bull;&nbsp;
+[Screenshots](#-live-portal-screenshots) &nbsp;&bull;&nbsp;
 [Workflow](#-how-approvals-flow) &nbsp;&bull;&nbsp;
 [Roles](#-role-matrix) &nbsp;&bull;&nbsp;
 [Docs](#-deep-dive)
@@ -60,6 +61,47 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
     <td width="50%" valign="top">
       <h3>One-Click Reports</h3>
       A single <strong>Export</strong> dialog exports OD history filtered by <strong>Student</strong>, <strong>Class</strong>, or <strong>Department</strong> and <strong>Date Range</strong> as <code>CSV</code>, <code>XLS</code>, <code>DOC</code>, or <code>PDF</code>.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Live Portal Screenshots
+
+> [!NOTE]
+> These screenshots are taken from a live campus deployment for representation — so they show a custom **VISION** name, logo, and institution label. When you deploy **Pathivu**, your portal uses the **Pathivu** seal logo and whatever institution name you enter during `npm run setup`.
+
+### Desktop — Student Portal
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/student-apply.png" alt="Student Portal — Submit OD Application" width="100%" />
+      <br/><sub><strong>Apply for OD</strong> — Semester quota balance &amp; period/day selection</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/student-history.png" alt="Student Portal — OD Application History" width="100%" />
+      <br/><sub><strong>OD History</strong> — Live approval status &amp; proof preview</sub>
+    </td>
+  </tr>
+</table>
+
+### Mobile — Admin Portal (Dark &amp; Light Modes)
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/screenshots/mobile-admin-od-dark.jpg" alt="Mobile Admin — OD & Permissions (Dark)" width="100%" />
+      <br/><sub><strong>OD &amp; Permissions</strong> (Dark)</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/screenshots/mobile-admin-access-light.jpg" alt="Mobile Admin — Access & Teacher Class Assignment (Light)" width="100%" />
+      <br/><sub><strong>Access &amp; Classes</strong> (Light)</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <img src="assets/screenshots/mobile-admin-login-dark.jpg" alt="Mobile Admin — Sign In (Dark)" width="100%" />
+      <br/><sub><strong>Admin Sign In</strong> (Dark)</sub>
     </td>
   </tr>
 </table>
@@ -180,7 +222,8 @@ Runs the Cloudflare Worker and local D1 SQLite database via Wrangler with hot re
 Pathivu/
 ├── assets/
 │   ├── logo.jpg              # Pathivu institutional seal logo
-│   └── banner.svg            # Crisp HiDPI README showcase banner
+│   ├── banner.svg            # Crisp HiDPI README showcase banner
+│   └── screenshots/          # Real portal screenshots (desktop & mobile)
 ├── public/
 │   ├── student.html          # Student OD Portal (responsive + PWA)
 │   ├── admin.html            # Teacher / HOD / Dean / Superuser Portal

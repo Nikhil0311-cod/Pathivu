@@ -15,6 +15,7 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
 [![Cloudflare D1](https://img.shields.io/badge/D1-SQLite%20Edge%20DB-0051C3?style=for-the-badge&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
 [![Web Push PWA](https://img.shields.io/badge/Web%20Push-PWA%20Ready-4F46E5?style=for-the-badge&logo=pwa&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Push_API)
 [![Cost: $0](https://img.shields.io/badge/Hosting-%240%20Free%20Tier-10B981?style=for-the-badge)](https://developers.cloudflare.com/workers/platform/pricing/)
+[![Issues: 48h SLA](https://img.shields.io/badge/Issues%20%26%20Features-Resolved%20in%2048h-2563EB?style=for-the-badge)](https://github.com/Nikhil0311-cod/Pathivu/issues)
 [![License: MIT](https://img.shields.io/badge/License-MIT-B45309?style=for-the-badge)](LICENSE)
 
 <br/>
@@ -236,6 +237,7 @@ Pathivu/
 │   └── setup.mjs             # Interactive clone-and-deploy wizard
 ├── schema.sql                # Cloudflare D1 SQLite database schema
 ├── wrangler.jsonc            # Cloudflare Workers configuration
+├── AGENTS.md                 # Documentation & invariants for AI coding systems
 └── package.json
 ```
 
@@ -243,9 +245,14 @@ Pathivu/
 
 ---
 
-## Contributing
+## Contributing &amp; Support
+
+> [!TIP]
+> **48-Hour Resolution Guarantee:** Bug reports, issues, and feature requests opened on [GitHub Issues](https://github.com/Nikhil0311-cod/Pathivu/issues) will be reviewed and resolved within **48 hours**.
 
 Issues, PRs, and campus feature ideas are welcome! Fork the repo, make your improvements, and open a pull request.
+
+- **Working with an AI coding assistant?** Point it to [`AGENTS.md`](AGENTS.md) for the complete architecture, security invariants, frontend conventions, and verification commands.
 
 ## License
 

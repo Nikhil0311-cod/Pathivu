@@ -1813,12 +1813,11 @@ tr.tt-row-free td {
 }
 
 @media (max-width: 768px) {
-  /* Complete elimination of sidebar and hamburger toggle on mobile */
+  /* Slide-out drawer sidebar works identically on mobile & desktop via logo trigger */
   .sidebar {
-    display: none !important;
-  }
-  .sidebar-backdrop {
-    display: none !important;
+    display: flex !important;
+    width: min(280px, 82vw) !important;
+    max-width: 82vw !important;
   }
   .mobile-menu {
     display: none !important;
@@ -1830,20 +1829,20 @@ tr.tt-row-free td {
   }
   .app.unlocked {
     display: block !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow-x: clip !important;
   }
   .main {
     margin-left: 0 !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
+    width: 100% !important;
+    max-width: 100% !important;
     overflow-x: clip !important;
   }
   .content {
-    padding: 14px 12px 78px !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
+    padding: 14px 12px 84px !important;
+    width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
     overflow-x: clip !important;
   }
@@ -2075,9 +2074,22 @@ tr.tt-row-free td {
   }
 
   /* Prevent Elements from Blowing out Width / Shrinking on Mobile Viewport */
+  .stats,
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
+  }
+  .panel {
+    padding: 14px !important;
+    overflow-x: hidden;
+  }
+  .panel-head {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+  .od-bulk-bar {
+    flex-direction: column;
+    align-items: stretch;
   }
   .stat-card {
     padding: 12px 10px !important;
@@ -2158,13 +2170,23 @@ tr.tt-row-free td {
   }
 
   /* Table Scroller (Ensures wide tables scroll inside their box, preventing page zoom-out) */
-  .table-wrap {
+  .table-wrap,
+  .od-queue-wrap {
     width: 100% !important;
     max-width: 100% !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch !important;
     overscroll-behavior-x: contain !important;
     border-radius: 12px;
+  }
+}
+@media (max-width: 560px) {
+  .breadcrumb { display: none !important; }
+}
+@media (max-width: 420px) {
+  .stats,
+  .stats-grid {
+    grid-template-columns: 1fr !important;
   }
 }
 
@@ -2383,9 +2405,9 @@ body.dark-theme .od-only-overlay-badge, .dark-theme .od-only-overlay-badge {
 .sidebar-hover-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.22);
-  backdrop-filter: blur(1.5px);
-  z-index: 50;
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(2px);
+  z-index: 940 !important;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
@@ -2394,21 +2416,25 @@ body.dark-theme .od-only-overlay-badge, .dark-theme .od-only-overlay-badge {
   opacity: 1;
   pointer-events: auto;
 }
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  transform: translateX(-100%) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
+  z-index: 950 !important;
+  box-shadow: none !important;
+}
+.sidebar.open {
+  transform: translateX(0) !important;
+  box-shadow: 12px 0 36px rgba(15, 23, 42, 0.28) !important;
+}
+.main {
+  margin-left: 0 !important;
+  width: 100% !important;
+}
 @media (min-width: 961px) {
-  .sidebar {
-    transform: translateX(-100%) !important;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease !important;
-    z-index: 60 !important;
-    box-shadow: none !important;
-  }
-  .sidebar.open {
-    transform: translateX(0) !important;
-    box-shadow: 12px 0 36px rgba(15, 23, 42, 0.24) !important;
-  }
-  .main {
-    margin-left: 0 !important;
-    width: 100% !important;
-  }
   .topbar {
     padding: 0 24px !important;
   }
@@ -2476,7 +2502,7 @@ body.dark-theme .od-only-overlay-badge, .dark-theme .od-only-overlay-badge {
   </div>
 
   <form id="loginForm" class="login-card" autocomplete="on">
-    <div class="login-brand"><img src="/static/logo.jpg" alt="VISION logo"><div><strong>Pathivu</strong><small>My Campus</small></div></div>
+    <div class="login-brand"><img src="/static/logo.jpg" alt="Pathivu logo"><div><strong>Pathivu</strong><small>My Campus</small></div></div>
     <h1>Administrative Sign In</h1>
     <p class="login-sub">Authorized portal for institutional Teachers, HOD, Dean, and Superuser.</p>
     
@@ -2536,7 +2562,7 @@ body.dark-theme .od-only-overlay-badge, .dark-theme .od-only-overlay-badge {
 </section>
 <div class="app" id="mainApp" style="display: none;">
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><img class="brand-logo" src="/static/logo.jpg" alt="VISION logo"><div><strong>Pathivu</strong><small>My Campus</small></div></div>
+  <div class="brand"><img class="brand-logo" src="/static/logo.jpg" alt="Pathivu logo"><div><strong>Pathivu</strong><small>My Campus</small></div></div>
   <div class="nav-label">Workspace</div>
   <nav class="nav" id="navWorkspace">
     <button class="active" data-page="dashboard"><span class="nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg></span>Dashboard</button>
@@ -2595,6 +2621,10 @@ body.dark-theme .od-only-overlay-badge, .dark-theme .od-only-overlay-badge {
 <div class="content" id="content"></div>
 </main>
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile Navigation">
+    <button type="button" class="mob-nav-item" data-page="od">
+      <span class="mob-nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+      <span class="mob-nav-label">OD</span>
+    </button>
     <button type="button" class="mob-nav-item active" data-page="dashboard">
       <span class="mob-nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
       <span class="mob-nav-label">Dashboard</span>
@@ -2610,6 +2640,10 @@ body.dark-theme .od-only-overlay-badge, .dark-theme .od-only-overlay-badge {
     <button type="button" class="mob-nav-item" data-page="people">
       <span class="mob-nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
       <span class="mob-nav-label">People</span>
+    </button>
+    <button type="button" class="mob-nav-item" data-page="access-requests">
+      <span class="mob-nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+      <span class="mob-nav-label">Access</span>
     </button>
     <button type="button" class="mob-nav-item" id="mobMoreBtn" aria-label="Open more menu">
       <span class="mob-nav-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg></span>
@@ -3998,6 +4032,7 @@ setInterval(() => {
   if(document.hidden) return;
   const isUnlocked = $('#mainApp') && $('#mainApp').classList.contains('unlocked');
   if (!isUnlocked) return;
+  if ($('#sidebar')?.classList.contains('open') || $('#mobileMoreSheet')?.classList.contains('open')) return;
   if (authToken && !window._adminPushStarted) {
     window._adminPushStarted = true;
     initAdminPushNotifications();
@@ -9127,6 +9162,13 @@ function updateOdOnlyNavTags() {
         btn.lastChild.nodeValue = labelTxt;
       }
     }
+    if (pg === 'people' && btn.classList.contains('mob-nav-item')) {
+      const lbl = btn.querySelector('.mob-nav-label');
+      if (lbl) lbl.textContent = enabled ? 'Students' : 'People';
+    }
+    if (!enabled && (pg === 'od' || pg === 'access-requests') && btn.classList.contains('mob-nav-item')) {
+      btn.style.display = 'none';
+    }
   });
   const searchEl = $('#globalSearch');
   const searchBoxEl = searchEl ? searchEl.closest('.searchbox') : null;
@@ -9172,7 +9214,8 @@ function render(){
   $$('#sidebar nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));
   $$('.mob-nav-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===currentPage));
   const mobMoreBtn = $('#mobMoreBtn');
-  if (mobMoreBtn) mobMoreBtn.classList.toggle('active', !['dashboard','attendance','timetable','people'].includes(currentPage));
+  const visibleMobTabs = window.OD_ONLY_MODE ? ['od','people','access-requests'] : ['dashboard','attendance','timetable','people'];
+  if (mobMoreBtn) mobMoreBtn.classList.toggle('active', !visibleMobTabs.includes(currentPage));
   const navAlertBtn = $('#sidebar button[data-page="alerts"]');
   if(navAlertBtn) navAlertBtn.classList.toggle('hide', !alertsOn);
   const openCount = (typeof getVisibleAlerts === 'function' ? getVisibleAlerts() : db.alerts).filter(a => a.status === 'Open').length;

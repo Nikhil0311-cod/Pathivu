@@ -22,6 +22,7 @@
   },
   "vars": {
     "VISION_OD_ONLY_MODE": "true",
+    "INSTITUTION_NAME": "My Campus",
     "VISION_GOOGLE_CLIENT_ID": "",
     "VISION_STUDENT_DOMAIN": "",
     "VISION_ADMIN_DOMAIN": "",

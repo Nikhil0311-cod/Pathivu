@@ -1,99 +1,96 @@
+<div align="center">
+
+<img src="assets/logo.jpg" width="132" alt="Pathivu Logo" />
+
 # Pathivu
 
-> Fast, multi-tier On-Duty management for students, faculty, and HODs.
+**Fast, multi-tier On-Duty management for students, faculty, and HODs.**
 
-**Pathivu** is a lightweight, 100% serverless On-Duty (OD) request and approval portal built on **Cloudflare Workers** and **Cloudflare D1** (SQLite). Zero servers to manage, runs 24/7 on Cloudflare's free tier, and deploys in minutes.
+*Zero paper slips. Zero servers to babysit. Clone, answer a few prompts, and go live on Cloudflare's free tier in 2 minutes.*
 
----
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Cloudflare D1](https://img.shields.io/badge/Database-D1%20SQLite-0051C3?style=flat-square&logo=sqlite&logoColor=white)](https://developers.cloudflare.com/d1/)
+[![Web Push PWA](https://img.shields.io/badge/Notifications-Web%20Push%20PWA-4F46E5?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Push_API)
+[![Free Tier Ready](https://img.shields.io/badge/Hosting-%240%20Free%20Tier-10B981?style=flat-square)](https://developers.cloudflare.com/workers/platform/pricing/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-amber?style=flat-square)](LICENSE)
 
-## Features
+[**Quickstart (2 Minutes)**](#-quickstart-clone--deploy) &nbsp;&bull;&nbsp; [**How It Works**](#-how-it-works) &nbsp;&bull;&nbsp; [**Features**](#-features) &nbsp;&bull;&nbsp; [**Custom Domains**](#-optional-configuration)
 
-- **Multi-Tier OD Approval Workflow**
-  - Student submits OD request with supporting evidence (PNG, JPG, DOC, PDF up to 512 KB) → routed strictly to their assigned **Class Teacher**.
-  - After Class Teacher approval, the request forwards to the department **HOD** for final approval.
-  - Supports **Bulk Approve / Reject** checkboxes for fast batch reviews.
-- **OD Categories & Semester Quotas**
-  - Categories: **Technical** (7/semester), **Non-Technical** (5/semester), **Club Organiser / Volunteer**, **In-Campus OD**, and **Other** (custom reason required).
-  - Live balance card for students and per-student remaining quota pills for teachers & HODs.
-  - **HOD / Dean / Superuser** controls to start and reset semester counts for all students.
-- **Role-Based Access & Roster Management**
-  - **Superuser** can directly create active **HOD** and **Dean** accounts (no delegation key needed).
-  - **HOD** can create classes and assign/create **Class Teachers**.
-  - **Teachers** see only their assigned class's OD queue, password reset requests, and student roster.
-  - Add students individually or via **CSV import** — no special hardware or enrollment required.
-- **One-Click Report Export**
-  - Single **Export** dialog on the OD Audit Log and inside each student's OD History modal.
-  - Export by **Student**, **Class**, or **Department** over any **Date Range** as **CSV**, **Excel (`.xls`)**, **Word (`.doc`)**, or **PDF**.
-- **Mobile Web Push Notifications & Real-Time Updates**
-  - Built-in Web Crypto **VAPID ES256** Web Push notifications for students, teachers, and HODs (works via Service Worker on Android/desktop and iOS Home Screen PWAs).
-  - Smart background polling (4–5s, pauses when tab is hidden) keeps queues and statuses up to date without manual refreshes.
-- **Student Forgot Password Flow**
-  - Routes reset requests straight to the student's assigned Class Teacher (or Superuser) for quick resolution.
-- **Dark & Light Themes** across both Student and Admin portals.
+</div>
 
 ---
 
-## Quickstart (Clone & Deploy in ~2 Minutes)
+## Why Pathivu?
 
-Prerequisites: **Node.js 18+** and a free **Cloudflare account**.
+Managing campus On-Duty (OD) requests with paper forms, WhatsApp threads, and scattered spreadsheets slows everyone down. **Pathivu** (*Tamil for "record / registration"*) replaces the entire workflow with a single, edge-hosted web app that runs **24/7 on Cloudflare's free tier** — no VPS, no Docker, no credit card needed for D1 storage.
+
+```
+┌─────────────┐       ┌───────────────────┐       ┌────────────────┐
+│   Student   │ ────► │   Class Teacher   │ ────► │      HOD       │
+│  Submits OD │       │ Reviews Own Class │       │ Final Approval │
+│  + Evidence │       │  (Bulk / Single)  │       │  + Mobile Push │
+└─────────────┘       └───────────────────┘       └────────────────┘
+```
+
+---
+
+## Features Built for Real Campuses
+
+| Role | What They Get |
+|---|---|
+| **Students** | Submit OD requests with proof (PNG, JPG, DOC, PDF ≤ 512 KB), track **Technical / Non-Technical** semester balance, receive instant mobile push updates, and request password resets directly from their Class Teacher. |
+| **Class Teachers** | Strict class-scoped view — see **only** their own class's OD queue, password reset requests, and student roster. Add students individually or via CSV import, bulk-recommend/reject requests, and export class reports. |
+| **HODs & Deans** | Final approval queue receives requests **only after** Class Teacher approval. Bulk approve/reject multiple ODs in one click, create classes, assign teachers, and start/reset semester OD counts for all students. |
+| **Superusers** | Directly create active **HOD** and **Dean** accounts with zero delegation keys required, manage all departments, and export institution-wide OD reports. |
+
+### Highlights
+- **5 OD Categories:** *Technical* (configurable limit, default 7), *Non-Technical* (default 5), *Club Organiser / Volunteer*, *In-Campus OD*, and *Other* (custom reason required).
+- **One-Click Exports:** A single **Export** dialog exports filtered OD history by **Student**, **Class**, or **Department** over any **Date Range** as **CSV**, **Excel (`.xls`)**, **Word (`.doc`)**, or **PDF**.
+- **Mobile Web Push (Built In):** Native VAPID ES256 Web Push notifications via Service Worker for students, teachers, and HODs — works on Android, desktop, and iOS Home Screen PWAs.
+- **Near-Real-Time Updates:** Smart background polling (4–5s, pauses when tabs are hidden) keeps queues and statuses synced without manual refreshes.
+- **Light & Dark Themes** across both Student and Admin portals.
+
+---
+
+## Quickstart (Clone & Deploy)
+
+**Prerequisites:** [Node.js 18+](https://nodejs.org/) and a free [Cloudflare account](https://dash.cloudflare.com/sign-up).
 
 ```bash
-git clone https://github.com/<your-username>/Pathivu.git
+git clone https://github.com/Nikhil0311-cod/Pathivu.git
 cd Pathivu
 npm install
 npm run setup
 ```
 
-`npm run setup` automatically:
-1. Signs you in to Cloudflare Wrangler (if needed).
-2. Creates a Cloudflare **D1** database (`pathivu-db`) and writes its ID into `wrangler.jsonc`.
-3. Applies `schema.sql` to your remote D1 database.
-4. Generates fresh **EC P-256 VAPID keys** (for mobile Web Push) and a strong `VISION_TOKEN_SECRET`.
-5. Seeds a default Superuser account and default semester quota config.
-6. Deploys the Worker + static frontend live to `*.workers.dev`.
+The interactive **`npm run setup`** wizard will ask you for:
+1. Your **institution / college name**
+2. Your **admin username, email, and password**
+3. Your **Technical** and **Non-Technical** OD limits per semester
+4. Optional **custom domains** (or just press **Enter** to deploy to free `*.workers.dev`)
+5. Optional **Google OAuth Client ID** (or press **Enter** to skip)
 
-### Default Login
+Then it automatically creates your **D1 database**, applies the schema, generates fresh **VAPID Web Push keys** and signing secrets, seeds your admin account, and deploys **Pathivu** live.
 
-After deploying, open:
-- **Student Portal:** `https://<your-worker>.workers.dev/student`
-- **Admin Portal:** `https://<your-worker>.workers.dev/admin`
+### Accessing Your Portal
 
-| Field | Default |
-|---|---|
-| Username | `admin` |
-| Password | `Admin@123` |
-
-> **Important:** Change the default admin password immediately after signing in.
+- **Student Portal:** `https://<your-worker>.workers.dev/student` *(or your custom student domain)*
+- **Admin Portal:** `https://<your-worker>.workers.dev/admin` *(or your custom admin domain)*
 
 ---
 
 ## Optional Configuration
 
-### Custom Domains
-To attach separate subdomains (e.g., `student.yourdomain.com` and `admin.yourdomain.com`), add them in `wrangler.jsonc`:
+### Custom Domains & Google Sign-In
+You can enter these right inside `npm run setup`, or update `wrangler.jsonc` later and run:
 
-```jsonc
-"routes": [
-  { "pattern": "student.yourdomain.com/*", "zone_name": "yourdomain.com" },
-  { "pattern": "admin.yourdomain.com/*", "zone_name": "yourdomain.com" }
-],
-"vars": {
-  "VISION_STUDENT_DOMAIN": "student.yourdomain.com",
-  "VISION_ADMIN_DOMAIN": "admin.yourdomain.com"
-}
+```bash
+npm run deploy
 ```
-
-### Google Sign-In (Optional)
-Create an OAuth 2.0 Web Client ID in Google Cloud Console and set `VISION_GOOGLE_CLIENT_ID` in `wrangler.jsonc` `vars`.
 
 ### Local Development
 ```bash
 npm run dev
-```
-
-### Subsequent Deploys
-```bash
-npm run deploy
 ```
 
 ---
@@ -102,13 +99,16 @@ npm run deploy
 
 ```text
 Pathivu/
-├── src/index.js              # Cloudflare Worker API & Web Push sender
+├── assets/logo.jpg           # Pathivu seal logo (used in README)
 ├── public/
 │   ├── student.html          # Student OD Portal
 │   ├── admin.html            # Teacher / HOD / Dean / Superuser Portal
-│   └── static/js/icons.js    # SVG UI icons
+│   └── static/
+│       ├── logo.jpg          # App icon, favicon & sidebar brand logo
+│       └── js/icons.js       # SVG UI icon set
+├── src/index.js              # Cloudflare Worker API & Web Push sender
+├── scripts/setup.mjs         # Interactive clone-and-deploy setup wizard
 ├── schema.sql                # Cloudflare D1 SQLite schema
-├── scripts/setup.mjs         # One-command setup & deploy script
 ├── wrangler.jsonc            # Cloudflare Workers configuration
 └── package.json
 ```
@@ -117,4 +117,4 @@ Pathivu/
 
 ## License
 
-[MIT License](LICENSE)
+Released under the [MIT License](LICENSE). Free for campuses, student clubs, and open-source contributors everywhere.

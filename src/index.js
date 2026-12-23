@@ -529,6 +529,7 @@ export default {
           ok: true,
           od_only_mode: odOnly,
           mode: odOnly ? "od_only" : "full",
+          institution: String(env.INSTITUTION_NAME || "My Campus"),
           message: odOnly ? OD_ONLY_MESSAGE : "",
         });
       }
@@ -1657,7 +1658,7 @@ export default {
           timetable: [],
           alerts: [],
           requests: scopedOds.map(stripEvidence),
-          settings: { institution: "Your Institution", alertsEnabled: false },
+          settings: { institution: String(env.INSTITUTION_NAME || "My Campus"), alertsEnabled: false },
         });
       }
 

@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pathivu",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-23",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pathivu-db",
+      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "VISION_OD_ONLY_MODE": "true",
+    "VISION_GOOGLE_CLIENT_ID": "",
+    "VISION_STUDENT_DOMAIN": "",
+    "VISION_ADMIN_DOMAIN": "",
+    "VAPID_PUBLIC_KEY": "",
+    "VAPID_SUBJECT": "mailto:admin@example.com"
+  }
+}

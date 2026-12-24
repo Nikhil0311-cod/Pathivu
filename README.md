@@ -98,21 +98,17 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
   </tr>
 </table>
 
-### Mobile — Admin Portal (Dark &amp; Light Modes)
+### Mobile — Student &amp; Admin Portals
 
 <table>
   <tr>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/screenshots/mobile-admin-od-dark.jpg" alt="Mobile Admin — OD & Permissions (Dark)" width="100%" />
-      <br/><sub><strong>OD &amp; Permissions</strong> (Dark)</sub>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/mobile-student-apply.jpg" alt="Mobile Student — Apply for OD" width="60%" />
+      <br/><sub><strong>Student Portal (Mobile)</strong> — OD balance &amp; application form</sub>
     </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/screenshots/mobile-admin-access-light.jpg" alt="Mobile Admin — Access & Teacher Class Assignment (Light)" width="100%" />
-      <br/><sub><strong>Access &amp; Classes</strong> (Light)</sub>
-    </td>
-    <td width="33%" align="center" valign="top">
-      <img src="assets/screenshots/mobile-admin-login-dark.jpg" alt="Mobile Admin — Sign In (Dark)" width="100%" />
-      <br/><sub><strong>Admin Sign In</strong> (Dark)</sub>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/mobile-admin-od.jpg" alt="Mobile Admin — OD & Permissions" width="60%" />
+      <br/><sub><strong>Admin Portal (Mobile)</strong> — OD queue &amp; bottom app bar</sub>
     </td>
   </tr>
 </table>

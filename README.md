@@ -73,17 +73,27 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
 > [!NOTE]
 > These screenshots are taken from a live campus deployment for representation — so they show a custom **VISION** name, logo, and institution label. When you deploy **Pathivu**, your portal uses the **Pathivu** seal logo and whatever institution name you enter during `npm run setup`.
 
-### Desktop — Student Portal
+### Desktop — Student &amp; Admin Portals (Light &amp; Dark Modes)
 
 <table>
   <tr>
     <td width="50%" align="center" valign="top">
-      <img src="assets/screenshots/student-apply.png" alt="Student Portal — Submit OD Application" width="100%" />
-      <br/><sub><strong>Apply for OD</strong> — Semester quota balance &amp; period/day selection</sub>
+      <img src="assets/screenshots/student-apply.png" alt="Student Portal — Apply for OD (Light Mode)" width="100%" />
+      <br/><sub><strong>Student Portal (Light)</strong> — Semester balance &amp; period/day selection</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="assets/screenshots/student-history.png" alt="Student Portal — OD Application History" width="100%" />
-      <br/><sub><strong>OD History</strong> — Live approval status &amp; proof preview</sub>
+      <img src="assets/screenshots/student-apply-dark.png" alt="Student Portal — Apply for OD (Dark Mode)" width="100%" />
+      <br/><sub><strong>Student Portal (Dark)</strong> — Obsidian-Slate dark mode</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/admin-od-light.png" alt="Admin Portal — OD & Permissions (Light Mode)" width="100%" />
+      <br/><sub><strong>Admin OD &amp; Permissions (Light)</strong> — Audit log, filters &amp; exports</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="assets/screenshots/admin-access-dark.png" alt="Admin Portal — Access & Teacher Class Assignment (Dark Mode)" width="100%" />
+      <br/><sub><strong>Admin Access &amp; Classes (Dark)</strong> — Assign, revoke &amp; manage staff</sub>
     </td>
   </tr>
 </table>

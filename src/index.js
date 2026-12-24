@@ -4,13 +4,35 @@
  * with zero server setup using Cloudflare D1 and Web Push.
  */
 
+import {
+  ALLOWED_ADMIN_ROLES,
+  MAX_OD_EVIDENCE_BYTES,
+  ALLOWED_OD_EXTS,
+  SAFE_MIMES,
+  TOKEN_TTL_SECONDS,
+  bytesToHex,
+  timingSafeEqual,
+  base64UrlEncode,
+  base64UrlDecode,
+  base64ToBytes,
+  hashPassword,
+  verifyPassword,
+  getTokenSecret,
+  createAccessToken,
+  verifyAccessToken,
+  getCookie,
+  extractToken,
+  verifyGoogleIdToken,
+  requireStudent,
+  requireAdmin,
+  getExt,
+  validateEvidence,
+  parseClassAccess,
+  canAdminViewOd,
+} from "./auth.js";
+
 const OD_ONLY_MESSAGE =
   "OD Portal active.";
-const ALLOWED_ADMIN_ROLES = new Set(["superuser", "dean", "hod", "teacher", "technical"]);
-const MAX_OD_EVIDENCE_BYTES = 512 * 1024;
-const ALLOWED_OD_EXTS = new Set([".png", ".jpg", ".jpeg", ".doc", ".pdf"]);
-const SAFE_MIMES = new Set(["application/pdf", "image/jpeg", "image/png", "application/msword"]);
-const TOKEN_TTL_SECONDS = 7 * 24 * 3600;
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -33,267 +55,6 @@ function jsonRes(data, status = 200, extraHeaders = {}) {
 function isOdOnly(env) {
   const v = String(env.VISION_OD_ONLY_MODE ?? "true").trim().toLowerCase();
   return ["1", "true", "yes", "on"].includes(v);
-}
-
-function bytesToHex(bytes) {
-  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-function timingSafeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
-}
-
-function base64UrlEncode(bytes) {
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
-function base64UrlDecode(str) {
-  const pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
-  const bin = atob(str.replace(/-/g, "+").replace(/_/g, "/") + pad);
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-
-function base64ToBytes(b64) {
-  const clean = b64.includes(",") ? b64.split(",", 2)[1] : b64;
-  const bin = atob(clean.trim());
-  const out = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-  return out;
-}
-
-async function hashPassword(password, saltHex) {
-  const salt = saltHex || bytesToHex(crypto.getRandomValues(new Uint8Array(16)));
-  const keyMat = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, [
-    "deriveBits",
-  ]);
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: enc.encode(salt), iterations: 100000, hash: "SHA-256" },
-    keyMat,
-    256
-  );
-  return { salt, hash: bytesToHex(new Uint8Array(bits)) };
-}
-
-async function verifyPassword(password, salt, expectedHash) {
-  if (!password || !salt || !expectedHash) return false;
-  const { hash } = await hashPassword(password, salt);
-  return timingSafeEqual(hash, String(expectedHash).toLowerCase());
-}
-
-async function getTokenSecret(env) {
-  if (env.VISION_TOKEN_SECRET) return String(env.VISION_TOKEN_SECRET);
-  return "pathivu-dev-fallback-secret-set-VISION_TOKEN_SECRET";
-}
-
-async function createAccessToken(payload, env, ttlSeconds = TOKEN_TTL_SECONDS) {
-  const now = Math.floor(Date.now() / 1000);
-  const data = { ...payload, iat: now, exp: now + ttlSeconds };
-  const payloadB64 = base64UrlEncode(enc.encode(JSON.stringify(data)));
-  const secret = await getTokenSecret(env);
-  const key = await crypto.subtle.importKey(
-    "raw",
-    enc.encode(secret),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payloadB64));
-  return `${payloadB64}.${base64UrlEncode(new Uint8Array(sig))}`;
-}
-
-async function verifyAccessToken(token, env) {
-  if (!token || typeof token !== "string") return null;
-  const parts = token.trim().split(".");
-  if (parts.length !== 2) return null;
-  try {
-    const [payloadB64, sigB64] = parts;
-    const secret = await getTokenSecret(env);
-    const key = await crypto.subtle.importKey(
-      "raw",
-      enc.encode(secret),
-      { name: "HMAC", hash: "SHA-256" },
-      false,
-      ["sign"]
-    );
-    const expectedSig = new Uint8Array(
-      await crypto.subtle.sign("HMAC", key, enc.encode(payloadB64))
-    );
-    const expectedB64 = base64UrlEncode(expectedSig);
-    if (!timingSafeEqual(sigB64, expectedB64)) return null;
-    const payload = JSON.parse(dec.decode(base64UrlDecode(payloadB64)));
-    if (payload.exp && payload.exp < Math.floor(Date.now() / 1000)) return null;
-    return payload;
-  } catch {
-    return null;
-  }
-}
-
-function getCookie(request, name) {
-  const cookieHeader = request.headers.get("cookie") || "";
-  for (const part of cookieHeader.split(";")) {
-    const [k, ...v] = part.trim().split("=");
-    if (k === name) return decodeURIComponent(v.join("="));
-  }
-  return "";
-}
-
-function extractToken(request, url) {
-  const auth = request.headers.get("authorization") || "";
-  if (auth.toLowerCase().startsWith("bearer ")) return auth.slice(7).trim();
-  const xTok = (request.headers.get("x-auth-token") || "").trim();
-  if (xTok) return xTok;
-  return (url.searchParams.get("token") || "").trim();
-}
-
-async function verifyGoogleIdToken(idToken, env) {
-  if (!idToken) return null;
-  try {
-    const r = await fetch(
-      `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken.trim())}`
-    );
-    if (!r.ok) return null;
-    const info = await r.json();
-    if (!info.email || info.email_verified === "false") return null;
-    if (!env.VISION_GOOGLE_CLIENT_ID || info.aud !== env.VISION_GOOGLE_CLIENT_ID) return null;
-    return info;
-  } catch {
-    return null;
-  }
-}
-
-async function requireStudent(request, url, env) {
-  const tok = extractToken(request, url) || getCookie(request, "student_session");
-  if (!tok) return null;
-  const payload = await verifyAccessToken(tok, env);
-  if (!payload || payload.role !== "student" || !payload.sub) return null;
-  const row = await env.DB.prepare(
-    "SELECT code, name, department, section, year, email FROM roster_cache WHERE LOWER(code) = LOWER(?)"
-  )
-    .bind(String(payload.sub))
-    .first();
-  if (row) return row;
-  return {
-    code: String(payload.sub),
-    name: String(payload.name || payload.sub),
-    department: String(payload.department || "ECE"),
-    section: String(payload.section || "A"),
-    year: String(payload.year || "1"),
-    email: String(payload.email || ""),
-  };
-}
-
-async function requireAdmin(request, url, env) {
-  const tok = extractToken(request, url) || getCookie(request, "admin_session");
-  if (!tok) return null;
-  const payload = await verifyAccessToken(tok, env);
-  if (!payload || !ALLOWED_ADMIN_ROLES.has(String(payload.role || "").toLowerCase())) return null;
-  const row = await env.DB.prepare(
-    "SELECT id, username, email, full_name, role, department, class_access, is_active, is_superuser, is_dean FROM staff_cache WHERE LOWER(username) = LOWER(?)"
-  )
-    .bind(String(payload.username || ""))
-    .first();
-  if (row && Number(row.is_active) === 1) return row;
-  return {
-    id: payload.sub,
-    username: String(payload.username || "admin"),
-    full_name: String(payload.full_name || payload.username || "Administrator"),
-    role: String(payload.role || "teacher").toLowerCase(),
-    department: String(payload.department || "ECE"),
-    class_access: String(payload.class_access || "ALL"),
-    is_superuser: payload.role === "superuser" ? 1 : 0,
-    is_dean: payload.role === "dean" ? 1 : 0,
-  };
-}
-
-function getExt(filename) {
-  const base = String(filename || "").split(/[\\/]/).pop() || "";
-  const idx = base.lastIndexOf(".");
-  return idx >= 0 ? base.slice(idx).toLowerCase() : "";
-}
-
-function validateEvidence(bytes, filename) {
-  if (bytes.length > MAX_OD_EVIDENCE_BYTES) {
-    return {
-      error: "Evidence file exceeds the 0.5 MB (512 KB) limit. Please attach a smaller PNG, JPG, DOC, or PDF file.",
-      status: 413,
-    };
-  }
-  const cleanName = (String(filename || "evidence").split(/[\\/]/).pop() || "evidence").trim();
-  const ext = getExt(cleanName);
-  if (!ALLOWED_OD_EXTS.has(ext)) {
-    return { error: "Unsupported file format. Only PNG, JPG, DOC, and PDF files are allowed.", status: 415 };
-  }
-  const isPng =
-    bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-  const isJpg = bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  const isPdf = bytes.length >= 5 && dec.decode(bytes.slice(0, 16)).trimStart().startsWith("%PDF-");
-  const isDoc =
-    bytes.length >= 8 && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0;
-
-  if (isPng && ext === ".png") return { filename: cleanName, mime: "image/png" };
-  if (isJpg && (ext === ".jpg" || ext === ".jpeg")) return { filename: cleanName, mime: "image/jpeg" };
-  if (isPdf && ext === ".pdf") return { filename: cleanName, mime: "application/pdf" };
-  if (isDoc && ext === ".doc") return { filename: cleanName, mime: "application/msword" };
-  return { error: "File content does not match an allowed PNG, JPG, DOC, or PDF format.", status: 415 };
-}
-
-function parseClassAccess(classAccess, defaultDept = "") {
-  const raw = String(classAccess || "").trim();
-  const defDept = String(defaultDept || "").trim().toUpperCase();
-  if (!raw || raw.toUpperCase() === "ALL") {
-    return defDept && defDept !== "ALL"
-      ? { all: false, pairs: [{ dept: defDept, sec: "ALL" }] }
-      : { all: true, pairs: [] };
-  }
-  const pairs = [];
-  for (const token of raw.split(",")) {
-    const t = token.trim().toUpperCase();
-    if (!t) continue;
-    if (t.includes("-")) {
-      const [d, s] = t.split("-", 2);
-      pairs.push({ dept: d.trim(), sec: s.trim() });
-    } else if (t.includes(":")) {
-      const [d, s] = t.split(":", 2);
-      pairs.push({ dept: d.trim(), sec: s.trim() });
-    } else if (t.includes("|")) {
-      const [d, s] = t.split("|", 2);
-      pairs.push({ dept: d.trim(), sec: s.trim() });
-    } else if (t.includes(" ")) {
-      const parts = t.split(/\s+/).filter(Boolean);
-      const sec = parts[parts.length - 1];
-      const dept = parts.length > 1 ? parts[0] : defDept;
-      pairs.push({ dept: dept || "ALL", sec });
-    } else {
-      // Plain section token like "A" or "B" scoped to admin.department
-      pairs.push({ dept: defDept || "ALL", sec: t });
-    }
-  }
-  return { all: false, pairs };
-}
-
-function canAdminViewOd(admin, row, filterDept = "", filterSec = "") {
-  const role = String(admin.role || "").toLowerCase();
-  const rDept = String(row.department || "").trim().toUpperCase();
-  const rSec = String(row.section || "").trim().toUpperCase();
-  if (filterDept && rDept !== filterDept.trim().toUpperCase()) return false;
-  if (filterSec && rSec !== filterSec.trim().toUpperCase()) return false;
-  if (role === "superuser" || role === "dean" || role === "technical") return true;
-  if (role === "hod") {
-    const aDept = String(admin.department || "").trim().toUpperCase();
-    return !aDept || aDept === "ALL" || rDept === aDept;
-  }
-  const ca = parseClassAccess(admin.class_access, admin.department);
-  if (ca.all) return true;
-  return ca.pairs.some(
-    (p) => (p.dept === "ALL" || p.dept === rDept) && (p.sec === "ALL" || p.sec === rSec)
-  );
 }
 
 function stripEvidence(row) {
@@ -1859,25 +1620,6 @@ export default {
         await addNotification(env.DB, row.student_id, hTitle, hMsg);
         ctx.waitUntil(sendWebPushToUser(env, "student", row.student_id, hTitle, hMsg));
         return jsonRes({ ok: true, od_id: odId, status: newStatus, attendance_synced: 0 });
-      }
-
-      if (path === "/api/admin/simulate-od-request" && method === "POST") {
-        const admin = await requireAdmin(request, url, env);
-        if (!admin) return jsonRes({ ok: false, detail: "Faculty or Administrator access required." }, 401);
-        const body = await request.json().catch(() => ({}));
-        const sid = String(body.student_id || "STU2026001").trim();
-        const st = await env.DB.prepare("SELECT code, name, department, section FROM roster_cache WHERE LOWER(code) = LOWER(?)")
-          .bind(sid)
-          .first();
-        const today = new Date().toISOString().slice(0, 10);
-        const ts = nowStr();
-        const res = await env.DB.prepare(
-          `INSERT INTO od_requests (student_id, student_name, department, section, od_type, start_date, end_date, periods, reason, description, status, attendance_synced, created_at, updated_at)
-           VALUES (?, ?, ?, ?, 'PERIOD', ?, ?, '["1","2","3"]', 'National Tech Symposium (Simulated)', 'Simulated 3-period OD request.', 'PENDING_TEACHER', 0, ?, ?)`
-        )
-          .bind(st?.code || sid, st?.name || sid, st?.department || "ECE", st?.section || "A", today, today, ts, ts)
-          .run();
-        return jsonRes({ ok: true, od_id: res.meta?.last_row_id, message: "Simulated OD request created." });
       }
 
       // ---- Sync Export Endpoints ----

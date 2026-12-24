@@ -238,7 +238,10 @@ Pathivu/
 │       ├── logo.jpg          # App icon, favicon & sidebar logo
 │       └── js/icons.js       # SVG icon library
 ├── src/
+│   ├── auth.js               # Auth, fail-closed tokens, scoping & evidence validation
 │   └── index.js              # Cloudflare Worker API & Web Push engine
+├── tests/
+│   └── security.test.mjs     # Unit tests (run with `npm test`)
 ├── scripts/
 │   └── setup.mjs             # Interactive clone-and-deploy wizard
 ├── schema.sql                # Cloudflare D1 SQLite database schema

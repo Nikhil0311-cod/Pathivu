@@ -14,7 +14,9 @@ This file gives AI coding assistants (Cursor, Claude Code, Copilot, Codex, Gemin
 
 | Path | Responsibility |
 |---|---|
-| `src/index.js` | Cloudflare Worker entrypoint: REST API, auth/JWT-like HMAC-SHA256 tokens, PBKDF2 password hashing, D1 queries, Web Push ES256 sender, Service Worker generator (`/service-worker.js`, `/student/service-worker.js`), and hostname/path routing (`/student`, `/admin`). |
+| `src/auth.js` | Modular security core: PBKDF2 hashing, fail-closed HMAC-SHA256 tokens (`VISION_TOKEN_SECRET` required), header-only token extraction, strict DB-backed `requireAdmin` / `requireStudent`, class scoping, and evidence validation. |
+| `src/index.js` | Cloudflare Worker entrypoint: REST API, D1 queries, Web Push ES256 sender, Service Worker generator (`/service-worker.js`, `/student/service-worker.js`), and hostname/path routing (`/student`, `/admin`). |
+| `tests/security.test.mjs` | Zero-dependency Node unit test suite (`npm test`) covering fail-closed secrets, header-only token extraction, revoked/deleted account rejection, password hashing, class scoping, and evidence validation. |
 | `public/student.html` | Single-file Student OD Portal (login/register, forgot-password request, semester OD balance, application form with evidence upload, live history, Web Push subscription, Light/Dark themes). |
 | `public/admin.html` | Single-file Admin Portal for Teachers, HODs, Deans, and Superusers (pending OD queue with bulk approve/reject, audit history + CSV/XLS/DOC/PDF Export dialog, Class Student List + Student OD History modal, Access Requests & Teacher Class Assignment, semester quota reset, Light/Dark themes). |
 | `public/static/logo.jpg` | Pathivu seal logo used as favicon, topbar/sidebar trigger, and login icon. |

@@ -6,7 +6,7 @@
   <title>Pathivu &mdash; Student Campus Hub</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="manifest" href="/student/manifest.json">
-  <meta name="theme-color" content="#795b43">
+  <meta name="theme-color" content="#213E60">
 
   <style>
     /* ==========================================================================
@@ -16,67 +16,67 @@
        ========================================================================== */
 
     :root {
-      --bg: #f8f5ef;
+      --bg: #F5F7FA;
       --surface: #ffffff;
-      --surface2: #f0eae0;
-      --surface3: #e6ded2;
-      --text: #292722;
-      --muted: #777168;
-      --coffee: #795b43;
-      --coffee-dark: #503d2f;
-      --coffee-light: #9e795c;
-      --tan: #b99b7a;
-      --border: #e8e0d5;
-      --border-light: #f0e9df;
+      --surface2: #F1F5F9;
+      --surface3: #E6EDF7;
+      --text: #142235;
+      --muted: #5B6B82;
+      --coffee: #213E60;
+      --coffee-dark: #182E49;
+      --coffee-light: #94B6EF;
+      --tan: #94B6EF;
+      --border: #E2E8F0;
+      --border-light: #EDF2F7;
 
       --green: #47775b;
       --green-bg: #eaf3ec;
-      --amber: #9a6b20;
-      --amber-bg: #fbf0d8;
+      --amber: #B45309;
+      --amber-bg: #FEF3E2;
       --red: #a44b43;
       --red-bg: #faeae7;
-      --blue: #496e8b;
-      --blue-bg: #eaf1f7;
+      --blue: #213E60;
+      --blue-bg: #E8F0FC;
 
-      --shadow: 0 4px 18px rgba(69, 52, 36, 0.06);
-      --shadow-lg: 0 16px 48px rgba(69, 52, 36, 0.12);
+      --shadow: 0 4px 18px rgba(15, 28, 46, 0.06);
+      --shadow-lg: 0 16px 48px rgba(15, 28, 46, 0.12);
       --radius: 16px;
       --radius-sm: 10px;
 
-      --input-bg: #fffdf9;
-      --input-border: #dfd6c8;
-      --topbar-bg: rgba(248, 245, 239, 0.92);
+      --input-bg: #FFFFFF;
+      --input-border: #CFD8E3;
+      --topbar-bg: rgba(245, 247, 250, 0.92);
     }
 
     body.dark-theme {
-      --bg: #12100e;
-      --surface: #1c1815;
-      --surface2: #27221d;
-      --surface3: #332d26;
-      --text: #ece5dc;
-      --muted: #968c7e;
-      --coffee: #a37d5c;
-      --coffee-dark: #7a5d44;
-      --coffee-light: #bfa184;
-      --tan: #8a7157;
-      --border: #332d26;
-      --border-light: #3d362e;
+      --bg: #0B0F17;
+      --surface: #121826;
+      --surface2: #171F30;
+      --surface3: #1E293B;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --coffee: #3B6CB7;
+      --coffee-dark: #2E5AA0;
+      --coffee-light: #94B6EF;
+      --tan: #94B6EF;
+      --border: #243044;
+      --border-light: #2D3B52;
 
       --green: #5ea87a;
       --green-bg: rgba(94, 168, 122, 0.14);
-      --amber: #cca04e;
-      --amber-bg: rgba(204, 160, 78, 0.14);
+      --amber: #E68C3A;
+      --amber-bg: rgba(230, 140, 58, 0.14);
       --red: #d0726a;
       --red-bg: rgba(208, 114, 106, 0.14);
-      --blue: #7097b6;
-      --blue-bg: rgba(112, 151, 182, 0.14);
+      --blue: #94B6EF;
+      --blue-bg: rgba(148, 182, 239, 0.14);
 
       --shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
       --shadow-lg: 0 18px 56px rgba(0, 0, 0, 0.75);
 
-      --input-bg: #1c1815;
-      --input-border: #3d362e;
-      --topbar-bg: rgba(18, 16, 14, 0.92);
+      --input-bg: #151D2E;
+      --input-border: #2A3850;
+      --topbar-bg: rgba(11, 15, 23, 0.92);
     }
 
     * {
@@ -254,14 +254,14 @@
 
     .hub-tab-btn:hover {
       color: var(--text);
-      background: rgba(121, 91, 67, 0.06);
+      background: rgba(33, 62, 96, 0.06);
     }
 
     .hub-tab-btn.active {
       background: var(--surface);
       color: var(--coffee-dark);
       border-color: var(--border);
-      box-shadow: 0 2px 8px rgba(69, 52, 36, 0.08);
+      box-shadow: 0 2px 8px rgba(15, 28, 46, 0.08);
     }
 
     body.dark-theme .hub-tab-btn.active {
@@ -339,7 +339,7 @@
       justify-content: center;
       font-size: 20px;
       font-weight: 800;
-      box-shadow: 0 4px 14px rgba(121, 91, 67, 0.25);
+      box-shadow: 0 4px 14px rgba(33, 62, 96, 0.25);
       flex-shrink: 0;
     }
 
@@ -496,7 +496,7 @@
 
     .od-history-card:hover {
       border-color: var(--coffee-light, #9e795c);
-      box-shadow: 0 4px 14px rgba(69, 52, 36, 0.08);
+      box-shadow: 0 4px 14px rgba(15, 28, 46, 0.08);
     }
 
     .od-card-header {
@@ -767,7 +767,7 @@
       background: var(--coffee);
       color: #fff;
       border-color: var(--coffee-dark);
-      box-shadow: 0 2px 8px rgba(121, 91, 67, 0.2);
+      box-shadow: 0 2px 8px rgba(33, 62, 96, 0.2);
     }
 
     .btn-primary:hover {
@@ -818,7 +818,7 @@
 
     .form-input:focus, .form-textarea:focus, .form-select:focus {
       border-color: var(--coffee);
-      box-shadow: 0 0 0 3px rgba(121, 91, 67, 0.14);
+      box-shadow: 0 0 0 3px rgba(33, 62, 96, 0.14);
     }
 
     .form-textarea {
@@ -870,7 +870,7 @@
 
     .upload-box:hover {
       border-color: var(--coffee);
-      background: rgba(121, 91, 67, 0.04);
+      background: rgba(33, 62, 96, 0.04);
     }
 
     /* Schedule Timeline & Timetable */
@@ -893,9 +893,9 @@
     }
 
     .schedule-row.active {
-      background: rgba(121, 91, 67, 0.10);
+      background: rgba(33, 62, 96, 0.10);
       border-color: var(--coffee);
-      box-shadow: 0 2px 10px rgba(121, 91, 67, 0.14);
+      box-shadow: 0 2px 10px rgba(33, 62, 96, 0.14);
     }
 
     .period-badge-tag {
@@ -1061,7 +1061,7 @@
 .google-auth-btn:hover {
   background: var(--surface2) !important;
   border-color: var(--coffee) !important;
-  box-shadow: 0 4px 14px rgba(69, 52, 36, 0.10) !important;
+  box-shadow: 0 4px 14px rgba(15, 28, 46, 0.10) !important;
   transform: translateY(-1px);
 }
 
@@ -1257,7 +1257,7 @@ body.dark-theme .auth-segmented-btn.active {
   background: var(--surface2);
   border-color: var(--coffee);
   transform: translateY(-1px);
-  box-shadow: 0 3px 9px rgba(69, 52, 36, 0.08);
+  box-shadow: 0 3px 9px rgba(15, 28, 46, 0.08);
 }
 .tt-cozy-subj {
   font-size: 11.5px;
@@ -2150,11 +2150,11 @@ body.dark-theme .auth-segmented-btn.active {
   </audio>
 
   <!-- Theme-Matched Evidence Preview Modal -->
-  <div id="evidencePreviewModal" onclick="if(event.target===this) closeEvidencePreview()" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(28,20,14,0.68);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
-    <div style="width:100%;max-width:720px;max-height:88vh;background:var(--surface,#fff);color:var(--text,#2c221a);border:1px solid var(--border,rgba(121,91,67,0.22));border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35);display:flex;flex-direction:column;overflow:hidden;">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--surface2,#f7f3ed);border-bottom:1px solid var(--border,rgba(121,91,67,0.18));">
+  <div id="evidencePreviewModal" onclick="if(event.target===this) closeEvidencePreview()" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(11,18,30,0.72);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;">
+    <div style="width:100%;max-width:720px;max-height:88vh;background:var(--surface,#fff);color:var(--text,#142235);border:1px solid var(--border,rgba(33,62,96,0.22));border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,0.35);display:flex;flex-direction:column;overflow:hidden;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--surface2,#F1F5F9);border-bottom:1px solid var(--border,rgba(33,62,96,0.18));">
         <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:rgba(121,91,67,0.14);color:var(--coffee,#795b43);flex-shrink:0;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:rgba(33,62,96,0.14);color:var(--coffee,#213E60);flex-shrink:0;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           </span>
           <div style="min-width:0;">

@@ -1,6 +1,6 @@
 /**
  * VISION INSIGHT - Shared SVG Icon Library
- * Warm Cream & Coffee Aesthetic
+ * Refined Navy, Sky Blue & Obsidian-Slate Aesthetic
  */
 
 const UI_ICONS = {

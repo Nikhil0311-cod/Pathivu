@@ -1915,8 +1915,8 @@ export default {
           start_url: "/student",
           scope: "/student",
           display: "standalone",
-          background_color: "#090d16",
-          theme_color: "#4f46e5",
+          background_color: "#F5F7FA",
+          theme_color: "#213E60",
         });
       }
 

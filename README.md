@@ -133,11 +133,11 @@ Recent design, UX, and security refinements from the latest campus rollout:
 
 ```mermaid
 flowchart LR
-    S["Student Portal<br/>Submits OD + Proof"] --> T["Class Teacher<br/>Class-Scoped Queue"]
-    T -- "Approves / Bulk" --> H["HOD / Dean<br/>Final Approval"]
-    T -- "Rejects" --> N["Mobile Web Push<br/>+ Live Status Sync"]
-    H -- "Approves / Rejects" --> N
-    H --> E["Export Reports<br/>CSV · XLS · DOC · PDF"]
+    S["Student Portal (Submits OD + Proof)"] --> T["Class Teacher (Class-Scoped Queue)"]
+    T -->|Approve / Bulk| H["HOD / Dean (Final Approval)"]
+    T -->|Reject| N["Mobile Web Push + Live Status"]
+    H -->|Approve / Reject| N
+    H --> E["Export Reports (CSV, XLS, DOC, PDF)"]
 ```
 
 ---

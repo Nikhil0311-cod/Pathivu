@@ -21,6 +21,7 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
 <br/>
 
 [Quickstart](#-quickstart--clone-run-host) &nbsp;&bull;&nbsp;
+[What's New](#-whats-new) &nbsp;&bull;&nbsp;
 [Features](#-everything-your-campus-needs) &nbsp;&bull;&nbsp;
 [Screenshots](#-live-portal-screenshots) &nbsp;&bull;&nbsp;
 [Workflow](#-how-approvals-flow) &nbsp;&bull;&nbsp;
@@ -38,6 +39,19 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
 ## Why Pathivu?
 
 *Pathivu* (**பதிவு** — Tamil for *"record / registration"*) replaces clipboards, email chains, and scattered spreadsheets with one fast, edge-hosted web app. It runs entirely on **Cloudflare Workers + D1 SQLite** — zero Docker containers, zero VPS bills, and **no credit card required**.
+
+---
+
+## What's New
+
+Recent design, UX, and security refinements from the latest campus rollout:
+
+- **Deep Black Carbon Dark Mode** — High-contrast dark palette (`#050506` canvas, `#101013` cards, `#F4F4F5` primary actions with `#09090B` ink) paired with a refined Navy &amp; Sky light theme.
+- **Compact, Distraction-Free Interface** — Slim `h-12` top bars, crisp typography/control sizing, and removal of redundant subtitles, eyebrow labels, top-bar live/theme pills, and auth-screen `HttpOnly` badges.
+- **Redesigned Settings List** — Replaced the multi-card grid with one clean vertical list: inline clickable **Light / Dark** preview cards, a single-row **Mobile Notifications** toggle switch (with unsubscribe &amp; Service Worker auto-refresh), and an expandable **Password** row.
+- **Inline PDF Evidence Preview Fix** — Scoped `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'` strictly to evidence endpoints (keeping `DENY` / `'none'` everywhere else) so attached PDFs preview cleanly inside modals without `refused to connect`.
+- **Streamlined Approvals &amp; Reporting** — 5-column OD Queue with sticky bulk-action bar, right-side **SlideOver** student OD history drawer with date-range exports (`CSV` / `XLS` / `DOC` / `PDF`), Academic Hierarchy nesting Minors under Majors, human-readable Audit Log pills with expandable JSON snapshots, and Student 3-step visual approval steppers (`Submitted → Teacher → HOD`).
+- **True 1:1 Squircle Logo &amp; Favicon** — Enforced `aspect-ratio: 1 / 1` squircle rendering and a dedicated `256×256` PNG favicon so the tab icon never stretches or squishes.
 
 ---
 
@@ -83,7 +97,7 @@ Run a complete, multi-tier Student &amp; Faculty OD portal 24/7 on Cloudflare's 
     </td>
     <td width="50%" align="center" valign="top">
       <img src="assets/screenshots/student-apply-dark.png" alt="Student Portal — Apply for OD (Dark Mode)" width="100%" />
-      <br/><sub><strong>Student Portal (Dark)</strong> — Obsidian-Slate dark mode</sub>
+      <br/><sub><strong>Student Portal (Dark)</strong> — Deep Black Carbon dark mode</sub>
     </td>
   </tr>
   <tr>

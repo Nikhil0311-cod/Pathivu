@@ -56,7 +56,10 @@ Preserve these invariants when editing `src/index.js`, `public/admin.html`, or `
   - The slide-out sidebar drawer (`#sidebar`, `z-index: 950`, backdrop `z-index: 940`) works identically on desktop and mobile via `#sidebarLogoTrigger`.
   - `.modal-backdrop` must remain at `z-index: 1100` (above topbar `100`, bottom nav `800`, and sidebar `950`).
   - Wrap wide tables in `.table-wrap` or `.od-queue-wrap` with horizontal touch scrolling (`overflow-x: auto`).
-- **Theming:** Support both Light (default warm ivory/espresso) and Dark themes via `.dark-theme`.
+- **Theming:** Support both Light and **Deep Black Carbon** Dark themes (`#050506` canvas, `#101013` surface, `#F4F4F5` primary buttons with `#09090B` `--color-on-primary` ink).
+- **Compact Chrome:** Keep top bars slim (`h-12`) without redundant subtitles, institutional eyebrow labels, `Live`/`Sync` status pills, or `HttpOnly` auth-screen tags. Keep the brand icon/favicon as a true `1:1` squircle (`aspect-ratio: 1 / 1; object-fit: cover`).
+- **Evidence Preview Security:** Scope `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self'` strictly to evidence preview routes so inline PDF iframes load cleanly while all other routes stay `DENY` / `frame-ancestors 'none'`.
+- **Settings List Pattern:** Use a single compact vertical list — inline clickable `Light` / `Dark` preview cards (no separate switch button), a single-row `Mobile Notifications` toggle switch with unsubscribe + opt-out persistence + Service Worker auto-refresh, and an expandable `Password` row.
 - **HTML escaping:** Always pass user-supplied strings through `escapeHTML(...)` before injecting into template literals.
 
 ## Verification & Commands

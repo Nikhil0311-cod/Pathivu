@@ -9,19 +9,11 @@
       <stop offset="0%" stop-color="#213E60"/>
       <stop offset="100%" stop-color="#182E49"/>
     </linearGradient>
-    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#3B6CB7"/>
-      <stop offset="100%" stop-color="#5B8DEF"/>
-    </linearGradient>
-    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0F766E"/>
-      <stop offset="100%" stop-color="#10B981"/>
-    </linearGradient>
     <filter id="shadowLg" x="-10%" y="-10%" width="125%" height="130%">
       <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0F1C2E" flood-opacity="0.16"/>
     </filter>
     <filter id="shadowSm" x="-10%" y="-10%" width="125%" height="130%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.30"/>
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.38"/>
     </filter>
     <clipPath id="laptopScreen">
       <rect x="86" y="76" width="760" height="390" rx="12"/>
@@ -37,17 +29,17 @@
   <circle cx="1090" cy="460" r="180" fill="#213E60" opacity="0.08"/>
   <circle cx="880" cy="80" r="90" fill="#FFFFFF" opacity="0.55"/>
 
-  <!-- Subtle top label pills -->
+  <!-- Subtle top feature pills -->
   <g font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-    <rect x="70" y="24" width="166" height="28" rx="14" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0"/>
-    <circle cx="88" cy="38" r="5" fill="#10B981"/>
+    <rect x="70" y="24" width="166" height="28" rx="14" fill="#FFFFFF" opacity="0.94" stroke="#E2E8F0"/>
+    <circle cx="88" cy="38" r="4.5" fill="#10B981"/>
     <text x="100" y="42.5" font-size="11.5" font-weight="700" fill="#142235">Cloudflare Free Tier</text>
 
-    <rect x="248" y="24" width="150" height="28" rx="14" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0"/>
-    <text x="268" y="42.5" font-size="11.5" font-weight="700" fill="#213E60">Web Push PWA</text>
+    <rect x="248" y="24" width="164" height="28" rx="14" fill="#FFFFFF" opacity="0.94" stroke="#E2E8F0"/>
+    <text x="266" y="42.5" font-size="11.5" font-weight="700" fill="#213E60">Deep Black Carbon</text>
 
-    <rect x="410" y="24" width="162" height="28" rx="14" fill="#FFFFFF" opacity="0.92" stroke="#E2E8F0"/>
-    <text x="429" y="42.5" font-size="11.5" font-weight="700" fill="#213E60">CSV · XLS · DOC · PDF</text>
+    <rect x="424" y="24" width="160" height="28" rx="14" fill="#FFFFFF" opacity="0.94" stroke="#E2E8F0"/>
+    <text x="442" y="42.5" font-size="11.5" font-weight="700" fill="#213E60">Web Push · Exports</text>
   </g>
 
   <!-- Laptop Frame -->
@@ -59,139 +51,170 @@
     <rect x="404" y="480" width="124" height="7" rx="3.5" fill="#94A3B8"/>
   </g>
 
-  <!-- Laptop Screen UI: Pathivu Admin Portal (Light Mode) -->
+  <!-- Laptop Screen UI: Compact Admin Portal (Light Mode) -->
   <g clip-path="url(#laptopScreen)" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-    <!-- Topbar -->
-    <rect x="86" y="76" width="760" height="48" fill="#FFFFFF"/>
-    <line x1="86" y1="124" x2="846" y2="124" stroke="#E2E8F0" stroke-width="1"/>
-    <rect x="104" y="88" width="96" height="24" rx="7" fill="#EAF1FD"/>
-    <rect x="110" y="93" width="14" height="14" rx="4" fill="url(#brandGrad)"/>
-    <text x="131" y="104" font-size="11.5" font-weight="800" fill="#213E60" letter-spacing="0.4">PATHIVU</text>
-    <text x="214" y="104" font-size="11" fill="#5B6B82">Workspace / OD &amp; Permissions</text>
-    <rect x="708" y="89" width="54" height="22" rx="6" fill="#F1F5F9" stroke="#E2E8F0"/>
-    <text x="723" y="104" font-size="10.5" font-weight="600" fill="#213E60">Dark</text>
-    <rect x="770" y="89" width="60" height="22" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
-    <text x="780" y="104" font-size="10.5" font-weight="600" fill="#213E60">Sign out</text>
+    <!-- Compact h-12 Topbar (no Live pill, no Switch to Dark button) -->
+    <rect x="86" y="76" width="760" height="42" fill="#FFFFFF"/>
+    <line x1="86" y1="118" x2="846" y2="118" stroke="#E2E8F0" stroke-width="1"/>
+    <rect x="104" y="85" width="90" height="24" rx="7" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <rect x="110" y="89.5" width="15" height="15" rx="4" fill="url(#brandGrad)"/>
+    <text x="131" y="101" font-size="11" font-weight="800" fill="#142235" letter-spacing="0.3">PATHIVU</text>
+    <text x="206" y="101" font-size="11" fill="#5B6B82">/ OD &amp; Permissions</text>
+    <rect x="766" y="86" width="62" height="22" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="777" y="101" font-size="10" font-weight="600" fill="#142235">Sign Out</text>
 
-    <!-- Page Heading -->
-    <text x="108" y="150" font-size="9.5" font-weight="800" fill="#3B6CB7" letter-spacing="1.2">PATHIVU / ADMIN PORTAL</text>
-    <text x="108" y="176" font-size="22" font-weight="800" fill="#142235">OD &amp; Permissions</text>
-    <text x="108" y="194" font-size="11" fill="#5B6B82">Multi-tier approval queue: Student → Class Teacher → HOD</text>
-    <rect x="692" y="154" width="134" height="30" rx="8" fill="url(#brandGrad)"/>
-    <text x="712" y="173" font-size="10.5" font-weight="700" fill="#FFFFFF">Reset Semester</text>
+    <!-- Compact Page Title (no eyebrow, no subtitle) -->
+    <text x="108" y="150" font-size="18" font-weight="700" fill="#142235">OD &amp; Permissions</text>
+    <rect x="752" y="132" width="74" height="24" rx="7" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="770" y="148" font-size="10" font-weight="600" fill="#142235">Refresh</text>
 
-    <!-- Stat Cards -->
+    <!-- Compact Quota Policy Strip -->
+    <rect x="108" y="166" width="718" height="32" rx="9" fill="#EEF2F6" stroke="#E2E8F0"/>
+    <text x="122" y="186" font-size="10.5" font-weight="700" fill="#142235">Quota · Current Semester</text>
+    <text x="272" y="186" font-size="10.5" fill="#5B6B82">7 Technical · 5 Non-Technical</text>
+    <rect x="720" y="172" width="96" height="20" rx="6" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="731" y="186" font-size="9.5" font-weight="600" fill="#142235">Reset Semester</text>
+
+    <!-- Compact KPI Cards -->
     <g>
-      <rect x="108" y="210" width="226" height="66" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="124" y="232" font-size="10.5" font-weight="600" fill="#5B6B82">Pending Review</text>
-      <text x="124" y="261" font-size="24" font-weight="800" fill="#142235">4</text>
-      <rect x="292" y="224" width="26" height="26" rx="7" fill="#EAF1FD"/>
-      <circle cx="305" cy="237" r="6" fill="none" stroke="#3B6CB7" stroke-width="1.8"/>
+      <rect x="108" y="210" width="230" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="124" y="229" font-size="10" font-weight="600" fill="#5B6B82">Pending Review</text>
+      <text x="124" y="256" font-size="21" font-weight="700" fill="#142235">3</text>
+      <rect x="300" y="222" width="24" height="24" rx="6" fill="#FEF3E2"/>
+      <circle cx="312" cy="234" r="5" fill="none" stroke="#B45309" stroke-width="1.6"/>
 
-      <rect x="352" y="210" width="226" height="66" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="368" y="232" font-size="10.5" font-weight="600" fill="#5B6B82">Forwarded to HOD</text>
-      <text x="368" y="261" font-size="24" font-weight="800" fill="#142235">12</text>
-      <rect x="536" y="224" width="26" height="26" rx="7" fill="#EAF1FD"/>
-      <path d="M544 237 l4 4 l7 -8" fill="none" stroke="#3B6CB7" stroke-width="2" stroke-linecap="round"/>
+      <rect x="352" y="210" width="230" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="368" y="229" font-size="10" font-weight="600" fill="#5B6B82">Total History</text>
+      <text x="368" y="256" font-size="21" font-weight="700" fill="#142235">33</text>
+      <rect x="544" y="222" width="24" height="24" rx="6" fill="#E8F0FC"/>
+      <path d="M552 234 l3.5 3.5 l6 -7" fill="none" stroke="#213E60" stroke-width="1.8" stroke-linecap="round"/>
 
-      <rect x="596" y="210" width="230" height="66" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-      <text x="612" y="232" font-size="10.5" font-weight="600" fill="#5B6B82">Approved This Semester</text>
-      <text x="612" y="261" font-size="24" font-weight="800" fill="#142235">148</text>
-      <rect x="784" y="224" width="26" height="26" rx="7" fill="#E6F6F3"/>
-      <path d="M792 237 l4 4 l7 -8" fill="none" stroke="#0F766E" stroke-width="2" stroke-linecap="round"/>
+      <rect x="596" y="210" width="230" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="612" y="229" font-size="10" font-weight="600" fill="#5B6B82">Approved ODs</text>
+      <text x="612" y="256" font-size="21" font-weight="700" fill="#142235">23</text>
+      <rect x="788" y="222" width="24" height="24" rx="6" fill="#EAF3EC"/>
+      <path d="M796 234 l3.5 3.5 l6 -7" fill="none" stroke="#47775B" stroke-width="1.8" stroke-linecap="round"/>
     </g>
 
-    <!-- Table Card -->
-    <rect x="108" y="290" width="718" height="162" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
-    <text x="126" y="314" font-size="12" font-weight="800" fill="#142235">OD Decision Queue</text>
-    <rect x="734" y="299" width="74" height="22" rx="6" fill="url(#brandGrad)"/>
-    <text x="752" y="314" font-size="10" font-weight="700" fill="#FFFFFF">Export</text>
-
-    <!-- Table Header -->
-    <rect x="108" y="328" width="718" height="24" fill="#F8FAFC"/>
-    <text x="126" y="344" font-size="9" font-weight="800" fill="#5B6B82" letter-spacing="0.6">STUDENT</text>
-    <text x="310" y="344" font-size="9" font-weight="800" fill="#5B6B82" letter-spacing="0.6">CLASS</text>
-    <text x="386" y="344" font-size="9" font-weight="800" fill="#5B6B82" letter-spacing="0.6">CATEGORY</text>
-    <text x="512" y="344" font-size="9" font-weight="800" fill="#5B6B82" letter-spacing="0.6">EVENT</text>
-    <text x="698" y="344" font-size="9" font-weight="800" fill="#5B6B82" letter-spacing="0.6">STATUS</text>
+    <!-- Streamlined 5-Column Queue Table -->
+    <rect x="108" y="282" width="718" height="170" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="108" y="282" width="718" height="28" rx="10" fill="#F8FAFC"/>
+    <line x1="108" y1="310" x2="826" y2="310" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="126" y="300" font-size="9" font-weight="700" fill="#5B6B82" letter-spacing="0.5">STUDENT, CLASS &amp; BALANCE</text>
+    <text x="342" y="300" font-size="9" font-weight="700" fill="#5B6B82" letter-spacing="0.5">CATEGORY</text>
+    <text x="456" y="300" font-size="9" font-weight="700" fill="#5B6B82" letter-spacing="0.5">EVENT</text>
+    <text x="628" y="300" font-size="9" font-weight="700" fill="#5B6B82" letter-spacing="0.5">STATUS</text>
+    <text x="742" y="300" font-size="9" font-weight="700" fill="#5B6B82" letter-spacing="0.5">PROOF</text>
 
     <!-- Row 1 -->
-    <text x="126" y="376" font-size="11" font-weight="700" fill="#142235">Alex Rivera</text>
-    <text x="126" y="389" font-size="9" fill="#5B6B82">Tech: 5/7 left</text>
-    <text x="310" y="380" font-size="10.5" font-weight="600" fill="#213E60">CS - A</text>
-    <rect x="386" y="366" width="72" height="20" rx="10" fill="#EAF1FD"/>
-    <text x="398" y="380" font-size="9.5" font-weight="700" fill="#213E60">Technical</text>
-    <text x="512" y="380" font-size="10.5" fill="#142235">National Hackathon</text>
-    <rect x="696" y="366" width="110" height="20" rx="10" fill="#E6F6F3"/>
-    <text x="713" y="380" font-size="9.5" font-weight="700" fill="#0F766E">● Approved</text>
-    <line x1="126" y1="398" x2="808" y2="398" stroke="#EDF2F7" stroke-width="1"/>
+    <text x="126" y="334" font-size="11" font-weight="700" fill="#142235">Alex Rivera · CS-A</text>
+    <text x="126" y="347" font-size="9" fill="#5B6B82">Tech 5/7 · Non-Tech 4/5</text>
+    <rect x="342" y="324" width="68" height="18" rx="9" fill="#E8F0FC"/>
+    <text x="353" y="336.5" font-size="9" font-weight="600" fill="#213E60">Technical</text>
+    <text x="456" y="337" font-size="10.5" fill="#142235">National Hackathon</text>
+    <rect x="628" y="324" width="84" height="18" rx="9" fill="#EAF3EC"/>
+    <text x="641" y="336.5" font-size="9" font-weight="600" fill="#47775B">● Approved</text>
+    <rect x="742" y="324" width="62" height="18" rx="6" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <text x="752" y="336.5" font-size="9" font-weight="600" fill="#213E60">View PDF</text>
+    <line x1="126" y1="358" x2="808" y2="358" stroke="#EDF2F7" stroke-width="1"/>
 
     <!-- Row 2 -->
-    <text x="126" y="416" font-size="11" font-weight="700" fill="#142235">Priya Nair</text>
-    <text x="126" y="429" font-size="9" fill="#5B6B82">Non-Tech: 4/5 left</text>
-    <text x="310" y="420" font-size="10.5" font-weight="600" fill="#213E60">CS - A</text>
-    <rect x="386" y="406" width="90" height="20" rx="10" fill="#EAF1FD"/>
-    <text x="397" y="420" font-size="9.5" font-weight="700" fill="#213E60">Non-Technical</text>
-    <text x="512" y="420" font-size="10.5" fill="#142235">Cultural Symposium</text>
-    <rect x="696" y="406" width="110" height="20" rx="10" fill="#FEF3E2"/>
-    <text x="708" y="420" font-size="9.5" font-weight="700" fill="#B45309">● Sent to HOD</text>
-    <line x1="126" y1="438" x2="808" y2="438" stroke="#EDF2F7" stroke-width="1"/>
+    <text x="126" y="378" font-size="11" font-weight="700" fill="#142235">Priya Nair · CS-A</text>
+    <text x="126" y="391" font-size="9" fill="#5B6B82">Tech 6/7 · Non-Tech 5/5</text>
+    <rect x="342" y="368" width="86" height="18" rx="9" fill="#E8F0FC"/>
+    <text x="352" y="380.5" font-size="9" font-weight="600" fill="#213E60">Non-Technical</text>
+    <text x="456" y="381" font-size="10.5" fill="#142235">Cultural Symposium</text>
+    <rect x="628" y="368" width="84" height="18" rx="9" fill="#FEF3E2"/>
+    <text x="636" y="380.5" font-size="9" font-weight="600" fill="#B45309">● Pending HOD</text>
+    <rect x="742" y="368" width="62" height="18" rx="6" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <text x="752" y="380.5" font-size="9" font-weight="600" fill="#213E60">View PDF</text>
+    <line x1="126" y1="402" x2="808" y2="402" stroke="#EDF2F7" stroke-width="1"/>
 
     <!-- Row 3 -->
-    <text x="126" y="449" font-size="10" font-weight="700" fill="#142235">Daniel Kim</text>
-    <text x="310" y="449" font-size="10" font-weight="600" fill="#213E60">CS - B</text>
-    <text x="386" y="449" font-size="9.5" font-weight="600" fill="#213E60">Club Volunteer</text>
-    <text x="512" y="449" font-size="10" fill="#142235">Tech Fest Logistics</text>
-    <text x="708" y="449" font-size="9.5" font-weight="700" fill="#0F766E">● Approved</text>
+    <text x="126" y="422" font-size="11" font-weight="700" fill="#142235">Daniel Kim · CS-B</text>
+    <text x="126" y="435" font-size="9" fill="#5B6B82">Volunteer · Full Day</text>
+    <rect x="342" y="412" width="74" height="18" rx="9" fill="#F1F5F9"/>
+    <text x="353" y="424.5" font-size="9" font-weight="600" fill="#5B6B82">Volunteer</text>
+    <text x="456" y="425" font-size="10.5" fill="#142235">Tech Fest Logistics</text>
+    <rect x="628" y="412" width="84" height="18" rx="9" fill="#EAF3EC"/>
+    <text x="641" y="424.5" font-size="9" font-weight="600" fill="#47775B">● Approved</text>
+    <rect x="742" y="412" width="62" height="18" rx="6" fill="#F1F5F9" stroke="#E2E8F0"/>
+    <text x="752" y="424.5" font-size="9" font-weight="600" fill="#213E60">View IMG</text>
   </g>
 
-  <!-- Smartphone Frame (Dark Mode Showcase) -->
+  <!-- Smartphone Frame (Deep Black Carbon Dark Mode) -->
   <g filter="url(#shadowLg)">
-    <rect x="888" y="88" width="238" height="394" rx="30" fill="#0B0F17" stroke="#243044" stroke-width="1.5"/>
-    <rect x="900" y="102" width="214" height="366" rx="22" fill="#0B0F17"/>
-    <rect x="974" y="108" width="66" height="16" rx="8" fill="#121826"/>
+    <rect x="888" y="88" width="238" height="394" rx="30" fill="#050506" stroke="#2F2F38" stroke-width="1.5"/>
+    <rect x="900" y="102" width="214" height="366" rx="22" fill="#050506"/>
+    <rect x="974" y="108" width="66" height="14" rx="7" fill="#19191E"/>
   </g>
 
-  <!-- Smartphone Screen UI: Pathivu Student Portal (Obsidian-Slate Dark Mode) -->
+  <!-- Smartphone Screen UI: Student Portal (Deep Black Carbon) -->
   <g clip-path="url(#phoneScreen)" font-family="ui-sans-serif, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
-    <!-- Push Toast -->
-    <g filter="url(#shadowSm)">
-      <rect x="912" y="132" width="190" height="44" rx="12" fill="#171F30" stroke="#243044"/>
-      <circle cx="928" cy="154" r="7" fill="url(#greenGrad)"/>
-      <text x="942" y="150" font-size="9.5" font-weight="800" fill="#F1F5F9">Pathivu · Just now</text>
-      <text x="942" y="164" font-size="9" fill="#94B6EF">OD Approved — Hackathon</text>
+    <!-- Compact App Header -->
+    <rect x="914" y="132" width="18" height="18" rx="5" fill="#F4F4F5"/>
+    <text x="938" y="145" font-size="11.5" font-weight="800" fill="#FAFAFA">PATHIVU</text>
+    <rect x="1062" y="132" width="40" height="18" rx="6" fill="#19191E" stroke="#2F2F38"/>
+    <text x="1071" y="144" font-size="8" font-weight="600" fill="#A1A1AA">Menu</text>
+
+    <!-- Active Tab Pills (light button with crisp dark ink) -->
+    <rect x="914" y="160" width="90" height="22" rx="7" fill="#F4F4F5"/>
+    <text x="932" y="174.5" font-size="9" font-weight="700" fill="#09090B">Apply OD</text>
+    <rect x="1008" y="160" width="94" height="22" rx="7" fill="#19191E" stroke="#2F2F38"/>
+    <text x="1028" y="174.5" font-size="9" font-weight="600" fill="#A1A1AA">History (10)</text>
+
+    <!-- Quota Cards with Visual Progress Bars -->
+    <rect x="914" y="194" width="90" height="58" rx="10" fill="#101013" stroke="#2F2F38"/>
+    <text x="924" y="212" font-size="8.5" font-weight="600" fill="#A1A1AA">Technical</text>
+    <text x="924" y="232" font-size="16" font-weight="700" fill="#FAFAFA">5<tspan font-size="10" fill="#A1A1AA">/7</tspan></text>
+    <rect x="924" y="240" width="70" height="4" rx="2" fill="#24242B"/>
+    <rect x="924" y="240" width="50" height="4" rx="2" fill="#F4F4F5"/>
+
+    <rect x="1012" y="194" width="90" height="58" rx="10" fill="#101013" stroke="#2F2F38"/>
+    <text x="1022" y="212" font-size="8.5" font-weight="600" fill="#A1A1AA">Non-Tech</text>
+    <text x="1022" y="232" font-size="16" font-weight="700" fill="#FAFAFA">4<tspan font-size="10" fill="#A1A1AA">/5</tspan></text>
+    <rect x="1022" y="240" width="70" height="4" rx="2" fill="#24242B"/>
+    <rect x="1022" y="240" width="56" height="4" rx="2" fill="#F4F4F5"/>
+
+    <!-- Compact Period Pills -->
+    <g>
+      <rect x="914" y="264" width="23" height="23" rx="6" fill="#F4F4F5"/>
+      <text x="919" y="279" font-size="8.5" font-weight="700" fill="#09090B">P1</text>
+      <rect x="941" y="264" width="23" height="23" rx="6" fill="#F4F4F5"/>
+      <text x="946" y="279" font-size="8.5" font-weight="700" fill="#09090B">P2</text>
+      <rect x="968" y="264" width="23" height="23" rx="6" fill="#19191E" stroke="#2F2F38"/>
+      <text x="973" y="279" font-size="8.5" font-weight="600" fill="#A1A1AA">P3</text>
+      <rect x="995" y="264" width="23" height="23" rx="6" fill="#19191E" stroke="#2F2F38"/>
+      <text x="1000" y="279" font-size="8.5" font-weight="600" fill="#A1A1AA">P4</text>
+      <rect x="1022" y="264" width="23" height="23" rx="6" fill="#19191E" stroke="#2F2F38"/>
+      <text x="1027" y="279" font-size="8.5" font-weight="600" fill="#A1A1AA">P5</text>
+      <rect x="1049" y="264" width="23" height="23" rx="6" fill="#19191E" stroke="#2F2F38"/>
+      <text x="1054" y="279" font-size="8.5" font-weight="600" fill="#A1A1AA">P6</text>
+      <rect x="1076" y="264" width="23" height="23" rx="6" fill="#19191E" stroke="#2F2F38"/>
+      <text x="1081" y="279" font-size="8.5" font-weight="600" fill="#A1A1AA">P7</text>
     </g>
 
-    <!-- App Header -->
-    <text x="914" y="198" font-size="14" font-weight="800" fill="#F1F5F9">Pathivu</text>
-    <text x="914" y="211" font-size="9" fill="#94A3B8">Student OD Hub</text>
+    <!-- History Card with 3-Step Visual Stepper -->
+    <rect x="914" y="300" width="188" height="82" rx="10" fill="#101013" stroke="#2F2F38"/>
+    <text x="924" y="319" font-size="10.5" font-weight="700" fill="#FAFAFA">National Hackathon</text>
+    <text x="924" y="333" font-size="8.5" fill="#A1A1AA">Technical · P1, P2</text>
+    <!-- Stepper -->
+    <circle cx="932" cy="356" r="7" fill="#34D399"/>
+    <text x="929" y="359" font-size="8" font-weight="800" fill="#050506">✓</text>
+    <line x1="940" y1="356" x2="998" y2="356" stroke="#34D399" stroke-width="2"/>
+    <circle cx="1008" cy="356" r="7" fill="#34D399"/>
+    <text x="1005" y="359" font-size="8" font-weight="800" fill="#050506">✓</text>
+    <line x1="1016" y1="356" x2="1074" y2="356" stroke="#34D399" stroke-width="2"/>
+    <circle cx="1084" cy="356" r="7" fill="#34D399"/>
+    <text x="1081" y="359" font-size="8" font-weight="800" fill="#050506">✓</text>
+    <text x="920" y="373" font-size="7" font-weight="600" fill="#A1A1AA">Sent</text>
+    <text x="992" y="373" font-size="7" font-weight="600" fill="#A1A1AA">Teacher</text>
+    <text x="1074" y="373" font-size="7" font-weight="600" fill="#34D399">HOD</text>
 
-    <!-- Active Tab Pills -->
-    <rect x="914" y="222" width="84" height="22" rx="11" fill="url(#blueGrad)"/>
-    <text x="932" y="236.5" font-size="9" font-weight="700" fill="#FFFFFF">Apply OD</text>
-    <rect x="1004" y="222" width="96" height="22" rx="11" fill="#171F30" stroke="#243044"/>
-    <text x="1024" y="236.5" font-size="9" font-weight="700" fill="#94B6EF">History (5)</text>
-
-    <!-- Balance Cards -->
-    <rect x="914" y="256" width="90" height="60" rx="12" fill="#121826" stroke="#243044"/>
-    <text x="924" y="274" font-size="8" font-weight="800" fill="#94A3B8">TECHNICAL</text>
-    <text x="924" y="300" font-size="19" font-weight="800" fill="#F1F5F9">5<tspan font-size="11" fill="#94A3B8"> /7</tspan></text>
-
-    <rect x="1012" y="256" width="90" height="60" rx="12" fill="#121826" stroke="#243044"/>
-    <text x="1022" y="274" font-size="8" font-weight="800" fill="#94A3B8">NON-TECH</text>
-    <text x="1022" y="300" font-size="19" font-weight="800" fill="#F1F5F9">4<tspan font-size="11" fill="#94A3B8"> /5</tspan></text>
-
-    <!-- Recent Status Card -->
-    <rect x="914" y="328" width="188" height="62" rx="12" fill="#121826" stroke="#243044"/>
-    <text x="924" y="346" font-size="10.5" font-weight="800" fill="#F1F5F9">National Hackathon</text>
-    <text x="924" y="360" font-size="8.5" fill="#94A3B8">Technical · Full Day</text>
-    <rect x="924" y="368" width="78" height="15" rx="7.5" fill="rgba(52,211,153,0.14)"/>
-    <text x="935" y="379" font-size="8" font-weight="700" fill="#34D399">✓ OD Approved</text>
-
-    <!-- Second Card -->
-    <rect x="914" y="400" width="188" height="54" rx="12" fill="#121826" stroke="#243044"/>
-    <text x="924" y="418" font-size="10.5" font-weight="800" fill="#F1F5F9">Robotics Workshop</text>
-    <rect x="924" y="426" width="98" height="15" rx="7.5" fill="rgba(230,140,58,0.16)"/>
-    <text x="935" y="437" font-size="8" font-weight="700" fill="#E68C3A">● Pending HOD</text>
+    <!-- Second Card (Pending HOD) -->
+    <rect x="914" y="394" width="188" height="60" rx="10" fill="#101013" stroke="#2F2F38"/>
+    <text x="924" y="413" font-size="10.5" font-weight="700" fill="#FAFAFA">Robotics Workshop</text>
+    <rect x="924" y="424" width="96" height="16" rx="8" fill="#24242B" stroke="#E68C3A" stroke-width="0.6"/>
+    <text x="935" y="435" font-size="8" font-weight="600" fill="#E68C3A">● Pending HOD</text>
   </g>
 </svg>

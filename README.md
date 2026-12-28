@@ -103,11 +103,11 @@ Recent design, UX, and security refinements from the latest campus rollout:
   <tr>
     <td width="50%" align="center" valign="top">
       <img src="assets/screenshots/admin-od-light.png" alt="Admin Portal — OD & Permissions (Light Mode)" width="100%" />
-      <br/><sub><strong>Admin OD &amp; Permissions (Light)</strong> — Audit log, filters &amp; exports</sub>
+      <br/><sub><strong>Admin OD &amp; Permissions (Light)</strong> — Compact queue, quotas &amp; bulk actions</sub>
     </td>
     <td width="50%" align="center" valign="top">
-      <img src="assets/screenshots/admin-access-dark.png" alt="Admin Portal — Access & Teacher Class Assignment (Dark Mode)" width="100%" />
-      <br/><sub><strong>Admin Access &amp; Classes (Dark)</strong> — Assign, revoke &amp; manage staff</sub>
+      <img src="assets/screenshots/admin-settings-dark.png" alt="Admin Portal — Settings (Dark Mode)" width="100%" />
+      <br/><sub><strong>Admin Settings (Dark)</strong> — Deep Black Carbon compact settings list</sub>
     </td>
   </tr>
 </table>
